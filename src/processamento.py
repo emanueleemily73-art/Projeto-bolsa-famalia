@@ -1,118 +1,164 @@
-from pyspark.sql import SparkSession
-from pyspark.sql.functions import col , regexp_replace
-spark = SparkSession.builder\
-.appName("Bolsa familia")\
-.getOrCreate()
+#from pyspark.sql import SparkSession
+#from pyspark.sql.functions import col , regexp_replace, sum,avg
+#spark = SparkSession.builder\
+#.appName("Bolsa familia")\
+#.getOrCreate()
 
-caminho_csv = "dados/pagamentos.csv"
+#caminho_csv = "dados/pagamentos.csv"
 
-df = spark.read\
-.option("header", True )\
-.option("inferSchema", True )\
-.option("sep", ";")\
-.option("encoding", "ISO-8859-1")\
-.csv(caminho_csv)
+#df = spark.read\
+#.option("header", True )\
+#.option("inferSchema", True )\
+#.option("sep", ";")\
+#.option("encoding", "ISO-8859-1")\
+#.csv(caminho_csv)
 
-df.show(3)
-df.printSchema()
+#df.show(3)
+#df.printSchema()
 
 # PADRONIZAÇÃO DE DADOS
 
-df_tratado = df.withColumnRenamed(\
-   "MÊS COMPETÊNCIA", "mes_competencia"
-    )
-
-df_tratado = df.withColumnRenamed(\
-    "MÊS REFERÊNCIA", "mes_referencia"
-)
-
-df_tratado = df.withColumnRenamed(\
+#df_tratado = df.withColumnRenamed(\
+ #  "MÊS COMPETÊNCIA", "mes_competencia"
+ #   )
+#
+#df_tratado = df.withColumnRenamed(\
+#    "MÊS REFERÊNCIA", "mes_referencia"
+#)
+#
+#df_tratado = df.withColumnRenamed(\
    "UF", "uf"
     )
+#
+#df_tratado.show()
+#
+#df_tratado = df.withColumnRenamed(\
+ #  "CÓDIGO MUNICÍPIO SIAFI", "codigo_municipio_siafi"
+#)
+#
+#df_tratado = df.withColumnRenamed(\
+ #  "NOME MUNICÍPIO", "nome_municipio"
+#)
+#df_tratado.show()
 
-df_tratado.show()
-
-df_tratado = df.withColumnRenamed(\
-   "CÓDIGO MUNICÍPIO SIAFI", "codigo_municipio_siafi"
-)
-
-df_tratado = df.withColumnRenamed(\
-   "NOME MUNICÍPIO", "nome_municipio"
-)
-df_tratado.show()
-
-df_tratado = df.withColumnRenamed(\
-   "CPF FAVORECIDO", "cpf_favorecido"
-)
-df_tratado.show()
+#df_tratado = df.withColumnRenamed(\
+ #  "CPF FAVORECIDO", "cpf_favorecido"
+#)
+#df_tratado.show()
 
 
-df_tratado = df.withColumnRenamed(\
-   "NIS FAVORECIDO", "nis_favorecido"
-)
-df_tratado.show()
+#df_tratado = df.withColumnRenamed(\
+ #  "NIS FAVORECIDO", "nis_favorecido"
+#)
+#df_tratado.show()
 
-df_tratado = df_tratado.withColumnRenamed(\
-   "NOME FAVORECIDO", "nome_favorecido"
-)
-df_tratado.show()
+#df_tratado = df_tratado.withColumnRenamed(\
+ #  "NOME FAVORECIDO", "nome_favorecido"
+#)
+#df_tratado.show()
 
-df_tratado = df_tratado.withColumnRenamed(\
-   "VALOR PARCELA", "valor_parcela"
-)
-df_tratado.show()
+#df_tratado = df_tratado.withColumnRenamed(\
+#   "VALOR PARCELA", "valor_parcela"
+#)
+#df_tratado.show()
 
 # 1. Definição do dicionário
 
-colunas_padrao = {
-    "MÊS COMPETÊNCIA": "mes_competencia",
-    "MÊS REFERÊNCIA": "mes_referencia",
-    "UF": "uf",
-    "CÓDIGO MUNICÍPIO SIAFI": "codigo_municipio_siafi",
-    "NOME MUNICÍPIO": "nome_municipio",
-    "CPF FAVORECIDO": "cpf_favorecido",
-    "NIS FAVORECIDO": "nis_favorecido",
-    "NOME FAVORECIDO": "nome_favorecido",
-    "VALOR PARCELA": "valor_parcela"
-}
+#colunas_padrao = {
+ #   "MÊS COMPETÊNCIA": "mes_competencia",
+  #  "MÊS REFERÊNCIA": "mes_referencia",
+   # "UF": "uf",
+    #"CÓDIGO MUNICÍPIO SIAFI": "codigo_municipio_siafi",
+    #"NOME MUNICÍPIO": "nome_municipio",
+    #"CPF FAVORECIDO": "cpf_favorecido",
+    #'"NIS FAVORECIDO": "nis_favorecido",
+    #"NOME FAVORECIDO": "nome_favorecido",
+    #"VALOR PARCELA": "valor_parcela"
+#}
 
 # 2. Padronização de uma vez só partindo do df original
 
-df_tratado = df
-for antiga, nova in colunas_padrao.items():
-    df_tratado = df_tratado.withColumnRenamed(antiga, nova)
+#df_tratado = df
+#for antiga, nova in colunas_padrao.items():
+ #   df_tratado = df_tratado.withColumnRenamed(antiga, nova)
 
 #Tratamento Automático
 
-import unicodedata
-import re
+#import unicodedata
+#import re
 
-def padronizar_nome(col):
-    col = col.lower()
-    col = unicodedata.normalize("NFD", col)
-    col = col.encore("ascii", "ignore").decode("utf-8")
-    col = re.sub(r"[^a-z0-9]+", "_", col)
-    col = col.strip("_")
-    return col
+#def padronizar_nome(col):
+ #   col = col.lower()
+ #   col = unicodedata.normalize("NFD", col)
+  #  col = col.encore("ascii", "ignore").decode("utf-8")
+   # col = re.sub(r"[^a-z0-9]+", "_", col)
+    #col = col.strip("_")
+    #return col
 
-df_tratado =  df_tratado.toDF(
-    *[padronizar_nome(c) for c in df_tratado.columns]
-)
+#df_tratado =  df_tratado.toDF(
+#    *[padronizar_nome(c) for c in df_tratado.columns]
+#)
 #trata valores nulos de uma tabela expecifica
 # df_tratado = df_tratado.dropna(subset=["valor_parcela"])
 
 #trata valores nulos da tabela inteira
 
-df_tratado = df_tratado.dropna(subset=["valor_parcela"])
-
+#df_tratado = df_tratado.dropna(subset=["valor_parcela"])
+#
 # troca virgula por ponto
-df_tratado = df_tratado.withColumn(
-    "valor_parcela",
-    regexp_replace(col("valor _parcela"), "," , ".")
-)
-df_tratado = df_tratado.withColumn(
-    "valor_parcela",
-    col("valor_parcela").cast("decimal(10,2)")
-)
+#df_tratado = df_tratado.withColumn(
+ #   "valor_parcela",
+  #  regexp_replace(col("valor _parcela"), "," , ".")
+#)
+#df_tratado = df_tratado.withColumn(
+ #   "valor_parcela",
+ #   col("valor_parcela").cast("decimal(10,2)")
+#)
+#df_tratado.agg(
+ #   sum("valor_parcela").alias("total_pago"),
+  #  avg("valor_parcela").alias("media_pagamento")
+#).show()
 
+#df_tratado.groupBy("uf")\
+ #   .agg(sum("valor_parcela").alias("total_pago"))\
+  #  .orderBy("total_pago", ascending=False)\
+   # .show(10)
+#Célula 10
 
+#df_tratado.groupBy("uf")\
+   # .agg(sum("valor_parcela").alias("total_pago"))\
+  #  .orderBy("total_pago" , ascending=False)\
+ #   .show(26)
+
+#Célula 11
+
+#ranking_favorecido = df_tratado.groupBy("cpf_favorecido" , "nome_favorecido")\
+    #.agg(
+    #    sum("valor_parcela").alias("valor_total_acumulado"),
+   #     count("valor_parcela").alias("quantidade_parcelas")
+  #  )\
+ #   .orderBy(desc("valor_total_acumulado"))
+
+#Célula 12
+#print("Rankink dos 10 primeiros com valores acumulados")
+#ranking_favorecido.show(5, truncate=False)
+
+#Célula 13
+
+#media_geral = df_tratado.agg(avg("valor_parcela")).collect()[0][0]
+#print(f"Para fins de comparação, media geral de cada parcela e R$ {media_geral:.2f}")
+
+#df_u3f = df_tratado.groupBy("uf") \
+    #.agg(sum("valor_parcela").alias("total_pago")) \
+   # .orderBy("total_pago", ascending=False) \
+  #  .limit(10) \
+ #   .toPandas()
+
+# Gráfico
+#plt.figure()
+#plt.bar(df_uf["uf"], df_uf["total_pago"])
+#plt.title("Top 10 UFs - Total Pago Bolsa Família")
+#plt.xlabel("UF")
+#plt.ylabel("Total Pago")
+#plt.show()
+#
