@@ -2,3 +2,4 @@ dados/
 *.csv
 venv/
 .ipynb_checkpoints/
+dados/pagamentos.csv
